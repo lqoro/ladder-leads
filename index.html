@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ladder Leads | Websites for DFW roofers, fence, HVAC and concrete companies</title>
+<meta name="description" content="Simple, fast homepages for blue collar businesses in Dallas Fort Worth, built with your real Google reviews. See a free preview before you pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f11;--bg2:#15171a;--ink:#f3f1ee;--muted:#aaa59e;--line:rgba(255,255,255,.12);--accent:#e2774f;--accent-ink:#141414;--display:"Anton",Impact,sans-serif;--sans:"Inter",system-ui,sans-serif;--m:clamp(20px,6vw,96px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}svg{width:1.1em;height:1.1em;flex:none}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);padding:10px 14px;font-weight:700}.skip:focus{top:12px}
+.top{position:absolute;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--m);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}.brand b{font:400 1.75rem/1 var(--display);text-transform:uppercase}
+.brand span{font-size:.75rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.nav{display:flex;gap:34px;font-size:.8125rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);padding:12px 18px;font-weight:700;font-size:.875rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.5) contrast(1.15)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,11,13,.95),rgba(10,11,13,.7) 50%,rgba(10,11,13,.3)),radial-gradient(60% 70% at 85% 20%,rgba(31,84,190,.4),transparent 70%)}
+.hero-in{width:100%;padding:140px var(--m) clamp(56px,9vh,110px);max-width:1200px}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--accent);font-size:.8125rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin-bottom:18px}.eyebrow span{width:38px;height:1px;background:var(--accent)}
+h1{font:400 clamp(3rem,1.6rem + 6vw,7rem)/.92 var(--display);text-transform:uppercase;text-wrap:balance;max-width:14ch}
+.lead{max-width:50ch;margin:26px 0 34px;font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);color:#dcd8d2}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.55)}
+section{padding:clamp(80px,10vw,140px) var(--m)}
+h2{font:400 clamp(2.5rem,1.6rem + 4vw,5rem)/.95 var(--display);text-transform:uppercase;margin-bottom:44px;max-width:16ch}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.steps li{background:var(--bg);padding:34px 28px 38px}.steps b{display:block;font:400 2.5rem/1 var(--display);color:var(--accent);margin-bottom:22px}
+.steps h3{font-size:1.25rem;margin-bottom:8px}.steps p{color:var(--muted)}
+.offer{background:var(--bg2)}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:start}
+.list{list-style:none;display:grid;gap:16px}.list li{display:flex;gap:14px;align-items:flex-start;font-size:1.0625rem}
+.list svg{color:var(--accent);margin-top:4px}
+.card{background:var(--bg);border:1px solid var(--line);padding:30px}
+.card h3{font:400 2rem/1 var(--display);text-transform:uppercase;margin-bottom:14px}.card p{color:#d6d2cc;margin-bottom:14px}.card small{color:var(--muted);font-size:.875rem}
+.trades{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.trades span{border:1px solid var(--line);padding:8px 14px;font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:#d6d2cc}
+.about p{max-width:60ch;font-size:1.125rem;color:#dcd8d2;margin-bottom:16px}
+.band{display:grid;gap:8px;padding:clamp(64px,9vw,120px) var(--m);background:var(--accent);color:var(--accent-ink)}
+.band .k{font-size:.8125rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+.band a.h{font:400 clamp(3rem,2rem + 6vw,8rem)/.9 var(--display);text-transform:uppercase;text-decoration:none}
+.band a.h:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.band .row{display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:700;font-size:1.125rem}.band .row a{text-decoration:underline;text-underline-offset:4px}
+footer{padding:40px var(--m);border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.credits{color:#8f8a83;font-size:.8125rem}.credits a{color:#aaa59e}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .25s var(--ease)}
+.fab svg{width:24px;height:24px}.fab.show{transform:scale(1)}
+@media (max-width:900px){.steps,.grid2{grid-template-columns:1fr}.nav{display:none}}
+@media (max-width:600px){.brand span{display:none}.pill span{display:none}.pill{padding:12px}.btn{flex:1 1 auto;justify-content:center;padding:0 16px;letter-spacing:.06em}.hero-in{padding-top:110px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#"><b>Ladder Leads</b><span>Dallas Fort Worth</span></a>
+  <nav class="nav" aria-label="Main"><a href="#how">How it works</a><a href="#offer">What you get</a><a href="#about">About</a></nav>
+  <a class="pill" href="tel:+16826836893" aria-label="Call Ladder Leads at (682) 683-6893"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>(682) 683-6893</span></a>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="t" style="padding:0">
+  <img src="assets/hero.jpg" width="1600" height="1071" alt="" fetchpriority="high">
+  <div class="hero-in">
+    <p class="eyebrow"><span></span>Websites for the trades</p>
+    <h1 id="t">Make it easy to call you.</h1>
+    <p class="lead">I build homepages for roofers, fence crews, HVAC companies and concrete crews around Dallas and Fort Worth. You’ll see a free preview with your Google reviews before you pay.</p>
+    <div class="actions">
+      <a class="btn" id="hero-call" href="tel:+16826836893">Call Lenny</a>
+      <a class="btn ghost" href="sms:+16826836893">Text to set up a call</a>
+    </div>
+    <p style="margin-top:18px"><a href="#how" style="color:#dcd8d2;text-underline-offset:4px">How it works</a></p>
+  </div>
+</section>
+<section id="how" aria-labelledby="how-t">
+  <p class="eyebrow"><span></span>Three steps</p>
+  <h2 id="how-t">You see it before you pay.</h2>
+  <ol class="steps">
+    <li><b>1</b><h3>Free preview</h3><p>I build a homepage preview for your business with your own Google reviews on it and send you the link.</p></li>
+    <li><b>2</b><h3>10 minute call</h3><p>We walk through it together. You tell me what to change and what jobs you want more of.</p></li>
+    <li><b>3</b><h3>Live in 7 days</h3><p>Once you’re ready, pay the deposit and send over your logo and a few job photos. I’ll get your site live on your domain within 7 days of the deposit.</p></li>
+  </ol>
+</section>
+<section class="offer" id="offer" aria-labelledby="offer-t">
+  <div class="grid2">
+    <div>
+      <p class="eyebrow"><span></span>What you get</p>
+      <h2 id="offer-t">Built for people on their phones.</h2>
+      <ul class="list">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>A call button that stays on screen, so customers can reach you in one tap</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Your real Google reviews on the page, word for word</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>When someone requests an estimate, you get a text and an email with their details</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Your own job photos, logo and colors</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>I handle hosting and small edits and check that everything works once a month</li>
+      </ul>
+      <div class="trades" aria-label="Trades"><span>Roofing</span><span>Fencing</span><span>HVAC</span><span>Concrete</span><span>Other trades</span></div>
+    </div>
+    <aside class="card" aria-label="How pricing works">
+      <h3>Simple pricing</h3>
+      <p>One flat price to get your site live, paid half up front and half at launch. Then a small monthly fee for hosting and edits.</p>
+      <p>No long contract. Cancel anytime.</p>
+      <small>Ask for the numbers on our call. The preview is free either way.</small>
+    </aside>
+  </div>
+</section>
+<section class="about" id="about" aria-labelledby="about-t">
+  <p class="eyebrow"><span></span>About</p>
+  <h2 id="about-t">Local. I answer my phone.</h2>
+  <p>I'm Lenny, based in Fort Worth. I build websites for the people who keep this metro standing: roofers, fence crews, HVAC techs and concrete guys.</p>
+  <p>You’ll work with me directly, from the preview through launch.</p>
+</section>
+<div class="band">
+  <span class="k">Want a free preview?</span>
+  <p style="font-weight:600;max-width:52ch">Text me your business name and I’ll send you a preview. Then we can set up a 10 minute call to go through it.</p>
+  <a class="h" href="tel:+16826836893">Call Lenny</a>
+  <div class="row"><a href="tel:+16826836893">(682) 683-6893</a><a href="sms:+16826836893">Text to set up a call</a><a href="mailto:lenny@lqoro.com?subject=Free%20homepage%20preview">lenny@lqoro.com</a></div>
+</div>
+</main>
+<footer>
+  <span>© 2026 Ladder Leads · Dallas Fort Worth, Texas</span>
+  <span class="credits">Background photo: <a href="https://commons.wikimedia.org/wiki/File:Asphalt_Shingles_Texture_DTXR-ST-AP-1.jpg">“Asphalt Shingles Texture”</a> by Shadowmeld Photography, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, darkened.</span>
+</footer>
+<a class="fab" id="fab" href="tel:+16826836893" aria-label="Call Ladder Leads" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>
+const fab=document.getElementById('fab');let a=true,b=false;const u=()=>{const on=!a&&!b;fab.classList.toggle('show',on);fab.tabIndex=on?0:-1};
+new IntersectionObserver(([x])=>{a=x.isIntersecting||x.boundingClientRect.top>0;u()}).observe(document.getElementById('hero-call'));
+new IntersectionObserver(([x])=>{b=x.isIntersecting;u()}).observe(document.querySelector('.band'));
+</script>
+</body>
+</html>
