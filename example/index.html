@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Example layout | A sample homepage by Ladder Leads</title>
+<meta name="description" content="Example layout: a sample homepage for a heating and air company, made by Ladder Leads. Not a real business.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b2216">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b2216;--surface:#382d1e;--paper:#e4e2da;--ink:#1c150d;--muted:#5d5244;--tan:#bda38b;--bone:#e4e2da;
+--small:clamp(.8125rem,.79rem + .1vw,.875rem);--body:clamp(1.0625rem,1.02rem + .25vw,1.25rem);--lead:clamp(1.2rem,1.1rem + .6vw,1.5rem);--head:clamp(2rem,1.3rem + 3.2vw,3.6rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--bone);font-family:"Source Serif 4",Georgia,serif;font-size:var(--body);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--paper);color:var(--ink);padding:10px 14px;z-index:9}
+.skip:focus{left:8px;top:8px}
+.disp{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:.98}
+
+/* example label */
+.label{background:var(--tan);color:var(--ink);font-size:var(--small);padding:9px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;text-align:center}
+.label b{font-weight:600}
+.label a{font-weight:600;text-underline-offset:3px}
+
+.page{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* the ticket */
+.ticket{background:var(--paper);color:var(--ink);margin:28px auto 0;max-width:760px;position:relative}
+.stripe{display:flex;height:40px}
+.stripe i{flex:1;background:var(--ink)}
+.stripe i:nth-child(even){background:var(--paper)}
+.tk-head{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:26px 28px 0}
+.word{font-family:"Young Serif",Georgia,serif;font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);line-height:1}
+.word small{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:var(--small);color:var(--muted);margin-top:6px}
+.no{font-size:var(--small);color:var(--muted);text-align:right;line-height:1.4}
+.tk-hero{padding:34px 28px 30px;text-align:center}
+.tk-hero h1{font-size:clamp(2.6rem,1.4rem + 4.6vw,5.2rem)}
+.tk-hero p{max-width:34ch;margin:18px auto 0;font-size:var(--lead);line-height:1.4}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:var(--body);text-decoration:none;padding:16px 28px;border:0;cursor:pointer}
+.btn:hover{background:var(--surface)}
+.tk-hero .btn{margin-top:26px}
+.note{display:block;font-size:var(--small);color:var(--muted);margin-top:10px;font-style:italic}
+
+/* work-order rows */
+.rows{border-top:2px solid var(--ink);margin:0 28px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid #b9b2a4}
+.row dt{font-weight:600;color:var(--muted)}
+.row dd ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.row dd li::before{content:"";display:inline-block;width:.8em;height:.8em;border:2px solid var(--ink);margin-right:.5em;vertical-align:-.05em;background:linear-gradient(var(--ink),var(--ink)) center/45% 45% no-repeat}
+.slot{color:var(--muted);font-style:italic}
+
+/* tipped-in photo plates */
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 28px 30px}
+.plate{aspect-ratio:4/3;background:var(--tan);display:flex;align-items:flex-end;padding:12px;font-size:var(--small);color:var(--ink)}
+.plate:nth-child(1){transform:rotate(-1.2deg)}
+.plate:nth-child(2){transform:rotate(1deg)}
+.plate span{background:var(--paper);padding:4px 8px}
+
+/* sections as more stationery */
+.sec{max-width:760px;margin:56px auto 0}
+.sec h2{font-size:clamp(1.75rem,1.3rem + 2vw,2.6rem);color:var(--bone)}
+.sec .sub{color:#cfc6b6;margin-top:8px;max-width:46ch}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.steps li{background:var(--surface);padding:22px 20px 24px;border-top:6px solid var(--tan)}
+.steps .n{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.5rem;display:block;color:var(--tan)}
+.steps h3{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:var(--lead);line-height:1.15;margin:10px 0 8px}
+.steps p{color:#cfc6b6;font-size:var(--body)}
+.reviews{background:var(--paper);color:var(--ink);margin-top:24px;padding:26px 28px}
+.reviews p{font-size:var(--lead)}
+.reviews .lines{margin-top:16px;display:grid;gap:12px}
+.reviews .lines i{display:block;height:2px;background:repeating-linear-gradient(90deg,#b9b2a4 0 10px,transparent 10px 16px)}
+.reviews .lines i:nth-child(2){width:86%}.reviews .lines i:nth-child(3){width:64%}
+
+/* tear-off stub form */
+.stub{background:var(--paper);color:var(--ink);margin-top:24px;padding:30px 28px 32px;border-top:6px dotted var(--bg);position:relative}
+.stub::before{content:"✂ tear here";position:absolute;top:-30px;right:0;font-size:var(--small);color:#cfc6b6}
+.stub h2{color:var(--ink)}
+.stub form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.stub label{display:grid;gap:6px;font-weight:600;color:var(--muted)}
+.stub input,.stub textarea{font:inherit;font-size:var(--body);text-transform:none;letter-spacing:0;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:6px 0;border-radius:0}
+.stub textarea{resize:vertical;min-height:84px;border:2px solid var(--ink);padding:8px}
+.stub .full{grid-column:1/-1}
+.stub .btn{justify-self:start}
+.stub output{grid-column:1/-1;font-style:italic;color:var(--muted)}
+
+/* back of the card */
+footer{max-width:792px;margin:56px auto 0;padding:0 16px 110px}
+.back{border-top:8px solid var(--tan);padding-top:22px;display:grid;grid-template-columns:1fr auto;gap:18px;color:#cfc6b6;font-size:var(--small)}
+.back .word{color:var(--bone)}
+.back .word small{color:#cfc6b6}
+.made{margin-top:22px;font-size:var(--small);color:#cfc6b6;max-width:60ch}
+.made a{color:var(--tan);font-weight:600}
+
+/* phone call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--tan);color:var(--ink);text-align:center;font-weight:600;text-decoration:none;padding:15px 16px calc(15px + env(safe-area-inset-bottom));font-size:var(--body);display:none}
+@media (max-width:700px){
+ .callbar{display:block}
+ .tk-head{padding:20px 18px 0}
+ .tk-hero{padding:28px 18px 26px}
+ .rows{margin:0 18px}
+ .row{grid-template-columns:1fr;gap:6px}
+ .row dd ul{grid-template-columns:1fr}
+ .plates{padding:20px 18px 24px;gap:12px}
+ .steps{grid-template-columns:1fr}
+ .reviews,.stub{padding-left:18px;padding-right:18px}
+ .stub form{grid-template-columns:1fr}
+ .back{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.ticket{animation:fade 1.2s ease both}@keyframes fade{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="label" role="note"><span><b>Example layout.</b> A sample homepage, not a real business. Made by Ladder Leads.</span><a href="/">Back to lqoro.com</a></div>
+
+<main id="top" class="page">
+  <article class="ticket" aria-labelledby="h1">
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tk-head">
+      <p class="word">Your Business Name<small>Heating &amp; Air · Your city, Texas</small></p>
+      <p class="no">Service ticket<br>Example</p>
+    </div>
+    <div class="tk-hero">
+      <h1 class="disp" id="h1">Heating and air,<br>handled.</h1>
+      <p>Repairs, tune-ups and new systems for homes in your service area. Call and talk to a person.</p>
+      <a class="btn" href="#call-note">Call now</a>
+      <span class="note" id="call-note">On your site, this button calls your number.</span>
+    </div>
+    <dl class="rows">
+      <div class="row"><dt>Services</dt><dd><ul><li>AC repair</li><li>Heating repair</li><li>Seasonal tune-ups</li><li>New systems</li><li>Thermostats</li><li>Ductwork</li></ul></dd></div>
+      <div class="row"><dt>Service area</dt><dd class="slot">Your cities go here</dd></div>
+      <div class="row"><dt>Hours</dt><dd class="slot">Your hours go here</dd></div>
+    </dl>
+    <div class="plates">
+      <div class="plate"><span>Your job photo</span></div>
+      <div class="plate"><span>Your job photo</span></div>
+    </div>
+  </article>
+
+  <section class="sec" aria-labelledby="how-h">
+    <h2 class="disp" id="how-h">How a visit goes</h2>
+    <p class="sub">Three short steps, in your own words.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Call or send the form</h3><p>Tell us what's going on and where you are.</p></li>
+      <li><span class="n">2</span><h3>We come take a look</h3><p>A tech checks the system and explains what they find.</p></li>
+      <li><span class="n">3</span><h3>You get a price first</h3><p>You know the cost before any work starts.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="rev-h">
+    <h2 class="disp" id="rev-h">What customers say</h2>
+    <div class="reviews">
+      <p>Your Google reviews go here, word for word, with the reviewer's first name.</p>
+      <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="est-h">
+    <div class="stub">
+      <h2 class="disp" id="est-h">Request an estimate</h2>
+      <form id="est" novalidate>
+        <label>Name<input name="name" autocomplete="off"></label>
+        <label>Phone<input name="phone" inputmode="tel" autocomplete="off"></label>
+        <label class="full">Address or ZIP<input name="zip" autocomplete="off"></label>
+        <label class="full">What's going on?<textarea name="msg"></textarea></label>
+        <button class="btn" type="submit">Send request</button>
+        <output id="est-out" aria-live="polite"></output>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="back">
+    <p class="word">Your Business Name<small>Heating &amp; Air · Your city, Texas</small></p>
+    <p>License number here<br>Phone number here</p>
+  </div>
+  <p class="made">Example layout made by Ladder Leads. Your real site uses your own name, photos, reviews and colors. <a href="/">Back to lqoro.com</a></p>
+</footer>
+
+<a class="callbar" href="#call-note">Call now</a>
+<script>
+document.getElementById('est').addEventListener('submit',e=>{e.preventDefault();document.getElementById('est-out').textContent='Example only. Nothing was sent. On your site, this texts and emails you the request.'});
+</script>
+</body>
+</html>
