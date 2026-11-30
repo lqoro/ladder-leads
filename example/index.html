@@ -80,7 +80,9 @@ a{color:inherit}
 .stub{background:var(--paper);color:var(--ink);margin-top:24px;padding:30px 28px 32px;border-top:6px dotted var(--bg);position:relative}
 .stub::before{content:"✂ tear here";position:absolute;top:-30px;right:0;font-size:var(--small);color:#cfc6b6}
 .stub h2{color:var(--ink)}
-.stub form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.stub fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.demo-note{margin-top:12px;font-style:italic;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stub label{display:grid;gap:6px;font-weight:600;color:var(--muted)}
 .stub input,.stub textarea{font:inherit;font-size:var(--body);text-transform:none;letter-spacing:0;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:6px 0;border-radius:0}
 .stub textarea{resize:vertical;min-height:84px;border:2px solid var(--ink);padding:8px}
@@ -109,7 +111,7 @@ footer{max-width:792px;margin:56px auto 0;padding:0 16px 110px}
  .plates{padding:20px 18px 24px;gap:12px}
  .steps{grid-template-columns:1fr}
  .reviews,.stub{padding-left:18px;padding-right:18px}
- .stub form{grid-template-columns:1fr}
+ .stub fieldset{grid-template-columns:1fr}
  .back{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){.ticket{animation:fade 1.2s ease both}@keyframes fade{from{opacity:0}to{opacity:1}}}
@@ -164,14 +166,15 @@ footer{max-width:792px;margin:56px auto 0;padding:0 16px 110px}
   <section class="sec" aria-labelledby="est-h">
     <div class="stub">
       <h2 class="disp" id="est-h">Request an estimate</h2>
-      <form id="est" novalidate>
+      <p class="demo-note">Sample form. Use made-up details. Nothing is sent.</p>
+      <fieldset id="est"><legend class="vh">Sample estimate form</legend>
         <label>Name<input name="name" autocomplete="off"></label>
         <label>Phone<input name="phone" inputmode="tel" autocomplete="off"></label>
         <label class="full">Address or ZIP<input name="zip" autocomplete="off"></label>
         <label class="full">What's going on?<textarea name="msg"></textarea></label>
-        <button class="btn" type="submit">Send request</button>
+        <button class="btn" type="button" id="est-btn">Try the demo</button>
         <output id="est-out" aria-live="polite"></output>
-      </form>
+      </fieldset>
     </div>
   </section>
 </main>
@@ -186,7 +189,7 @@ footer{max-width:792px;margin:56px auto 0;padding:0 16px 110px}
 
 <a class="callbar" href="#call-note">Call now</a>
 <script>
-document.getElementById('est').addEventListener('submit',e=>{e.preventDefault();document.getElementById('est-out').textContent='Example only. Nothing was sent. On your site, this texts and emails you the request.'});
+document.getElementById('est-btn').addEventListener('click',()=>{document.getElementById('est-out').textContent='Example only. Nothing was sent. On your site, this texts and emails you the request.'});
 </script>
 </body>
 </html>
