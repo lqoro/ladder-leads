@@ -112,19 +112,19 @@ a{color:inherit}
 .cta .contact{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--p);font-weight:600}
 .cta .contact a{text-underline-offset:4px}
 
-/* footer: photograph half, menu half */
-footer{background:var(--p);padding:22px 0}
-.fgrid{display:grid;grid-template-columns:1fr 1fr}
-footer figure{position:relative;min-height:300px;background:#cbb98d}
-footer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
-footer figcaption{position:absolute;left:12px;right:12px;bottom:12px;width:fit-content;background:var(--k);color:var(--p);font-size:13px;padding:6px 10px}
-footer figcaption a{color:var(--y)}
-.fmenu{padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
-.fmenu ul{list-style:none;display:grid;gap:8px;font-weight:900;text-transform:uppercase;font-size:22px;letter-spacing:-.01em}
+/* footer: wordmark and menu on hi-vis */
+footer{background:var(--y)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px 40px;align-items:end;padding-top:40px;padding-bottom:30px}
+.fword{display:flex;align-items:center;gap:14px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;font-size:clamp(40px,6.4vw,80px)}
+.fword svg{flex:none;width:.5em;height:.66em}
+.fsub{margin-top:12px;font-weight:600}
+.fmenu ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-weight:900;text-transform:uppercase;font-size:18px}
 .fmenu ul a{text-decoration:none}
 .fmenu ul a:hover{text-decoration:underline}
-.fmenu small{font-size:13px}
-@media (max-width:760px){.fgrid{grid-template-columns:1fr}footer figure{min-height:220px}}
+.fcontact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-weight:600}
+.fcontact a{text-underline-offset:4px}
+.fbase{grid-column:1/-1;border-top:3px solid var(--k);padding-top:14px;font-size:14px}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr;padding-top:32px}}
 
 /* floating call */
 .js .panel,.js .card{opacity:0;translate:0 40px;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
@@ -218,15 +218,17 @@ footer figcaption a{color:var(--y)}
 </main>
 
 <footer>
+ <div class="tape" aria-hidden="true"></div>
  <div class="wrap fgrid">
-  <figure>
-    <img src="assets/fort-worth-postcard.jpg" alt="Old postcard of Fort Worth University, Fort Worth, Texas" width="820" height="543" loading="lazy" decoding="async">
-    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Fort_Worth_University_(20106720).jpg">Fort Worth University</a>, published by Souvenir Post Card Co. (New York). Jenkins Garrett Texas Postcard Collection, UTA Libraries. Public domain in the U.S.</figcaption>
-  </figure>
-  <div class="fmenu">
-    <ul><li><a href="#how">How it works</a></li><li><a href="#get">What you get</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
-    <small>© 2026 Ladder Leads · Dallas Fort Worth, Texas</small>
+  <div>
+   <p class="fword"><svg viewBox="0 0 26 34" aria-hidden="true"><path d="M5 0v34M21 0v34M5 6h16M5 14h16M5 22h16M5 30h16" stroke="#111" stroke-width="4" fill="none"/></svg>Ladder Leads</p>
+   <p class="fsub">Websites for the trades. Fort Worth, Texas.</p>
   </div>
+  <nav class="fmenu" aria-label="Footer">
+   <ul><li><a href="#how">How it works</a></li><li><a href="#get">What you get</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+   <div class="fcontact"><a href="tel:+16826836893">(682) 683-6893</a><a href="mailto:lenny@lqoro.com">lenny@lqoro.com</a></div>
+  </nav>
+  <small class="fbase">© 2026 Ladder Leads · Dallas Fort Worth, Texas</small>
  </div>
 </footer>
 
