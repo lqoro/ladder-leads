@@ -217,7 +217,7 @@ html.house-ready .hero-poster { visibility: hidden; transition: visibility 0s .9
 html.live3d .build { display: block; }
 .build-meter { font: 700 13px/1 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .build-meter b { color: var(--accent); font-weight: 700; }
-.build-line { margin-top: 12px; font: 800 clamp(1.3rem, 1rem + 1vw, 1.9rem)/1.08 var(--f-display); font-stretch: 112%; letter-spacing: -.02em; text-shadow: 0 2px 24px rgba(0,0,0,.6); opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s var(--ease); }
+.build-line { margin-top: 0; font: 800 clamp(1.3rem, 1rem + 1vw, 1.9rem)/1.08 var(--f-display); font-stretch: 112%; letter-spacing: -.02em; text-shadow: 0 2px 24px rgba(0,0,0,.6); opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s var(--ease); }
 html.roof-done .build-line { opacity: 1; transform: none; }
 .scroll-cue { white-space: nowrap; position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); display: none; transition: opacity .4s; }
 .scroll-cue::after { content: ""; display: block; width: 1.5px; height: 26px; margin: 8px auto 0; background: linear-gradient(var(--accent), transparent); animation: cue 1.8s var(--ease) infinite; transform-origin: top; }

@@ -167,3 +167,75 @@ p { text-wrap: pretty; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .step { opacity: 1; }
 }
+
+/* v2: AI-made scene photos (ChatGPT). Photo hero, photo trade cards, photo close. */
+.hero { grid-template-columns: minmax(0, 1fr); background: var(--canvas); isolation: isolate; }
+.hero .ghost { display: none; }
+.hero-photo { position: absolute; inset: 0; z-index: -1; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; transform: scale(calc(1.04 + var(--hp, 0) * .06)); transform-origin: 70% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,17,20,.94) 0%, rgba(13,17,20,.78) 34%, rgba(13,17,20,.15) 62%, rgba(13,17,20,0) 80%), linear-gradient(0deg, var(--canvas) 0%, rgba(13,17,20,0) 22%); }
+.hero h1 { text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.ex-photo { aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #151b20; }
+.ex-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.exhibit:hover .ex-photo img { transform: scale(1.04); }
+.s-photo { overflow: hidden; background: #6d7a83; }
+.s-photo img { width: 100%; height: 100%; object-fit: cover; }
+.close { position: relative; isolation: isolate; overflow: clip; background: var(--canvas); }
+.close-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
+.close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,17,20,.92) 0%, rgba(13,17,20,.7) 45%, rgba(13,17,20,.2) 75%), linear-gradient(180deg, var(--canvas) 0%, rgba(13,17,20,0) 25%); }
+@media (max-width: 860px) {
+  .hero { min-height: auto; padding-top: calc(var(--bar-h) + 46svh); padding-bottom: 56px; }
+  .hero-photo { bottom: auto; height: calc(var(--bar-h) + 52svh); }
+  .hero-photo img { object-position: 55% 50%; transform: none; }
+  .hero::after { background: linear-gradient(0deg, var(--canvas) 0%, var(--canvas) calc(100% - var(--bar-h) - 52svh), rgba(13,17,20,.0) calc(100% - var(--bar-h) - 34svh)), linear-gradient(180deg, rgba(13,17,20,.6) 0, rgba(13,17,20,0) 18%); }
+  .close-photo { object-position: 78% 50%; }
+  .close::before { background: linear-gradient(0deg, rgba(13,17,20,.95) 0%, rgba(13,17,20,.82) 60%, rgba(13,17,20,.55) 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-photo img { transform: none; } }
+.rungs-stage { background: radial-gradient(42% 46% at 50% 58%, rgba(255,140,60,.16) 0%, rgba(255,106,19,.05) 45%, rgba(13,17,20,0) 72%), linear-gradient(180deg, #0f1820 0%, var(--canvas) 70%); }
+@media (max-width: 860px) {
+  .hero { padding-top: calc(var(--bar-h) + 30svh); padding-bottom: 40px; }
+  .hero-photo { height: calc(var(--bar-h) + 38svh); }
+  .hero::after { background: linear-gradient(0deg, var(--canvas) 0%, var(--canvas) calc(100% - var(--bar-h) - 38svh), rgba(13,17,20,0) calc(100% - var(--bar-h) - 22svh)), linear-gradient(180deg, rgba(13,17,20,.6) 0, rgba(13,17,20,0) 18%); }
+  .where { margin-bottom: 12px; }
+  .lede { margin: 16px 0 22px; }
+}
+
+/* v3: 3D house hero. The hero is a tall scroll track; its pin stays on screen while the roof goes on row by row. */
+.hero, .hero.hero { display: block; min-height: 0; height: 100svh; padding: 0; overflow: visible; background: var(--canvas); isolation: auto; }
+.hero::after { content: none; }
+html.live3d .hero { height: 320svh; }
+.hero-pin { position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: calc(var(--bar-h) + 24px) var(--gutter) 48px; }
+.hero-pin::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(13,17,20,.9) 0%, rgba(13,17,20,.66) 30%, rgba(13,17,20,.08) 56%, rgba(13,17,20,0) 72%), linear-gradient(0deg, rgba(13,17,20,.55) 0%, rgba(13,17,20,0) 20%), linear-gradient(180deg, rgba(13,17,20,.55) 0%, rgba(13,17,20,0) 16%); }
+.hero-poster, #house { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.hero-poster img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+#house { display: block; opacity: 0; transition: opacity .9s var(--ease); }
+html.house-ready #house { opacity: 1; }
+html.house-ready .hero-poster { visibility: hidden; transition: visibility 0s .9s; }
+.hero-copy { transition: opacity .5s, transform .5s var(--ease); }
+.build { position: absolute; right: var(--gutter); bottom: 44px; max-width: 22rem; text-align: right; display: none; }
+html.live3d .build { display: block; }
+.build-meter { font: 700 13px/1 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.build-meter b { color: var(--accent); font-weight: 700; }
+.build-line { margin-top: 0; font: 800 clamp(1.3rem, 1rem + 1vw, 1.9rem)/1.08 var(--f-display); font-stretch: 112%; letter-spacing: -.02em; text-shadow: 0 2px 24px rgba(0,0,0,.6); opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s var(--ease); }
+html.roof-done .build-line { opacity: 1; transform: none; }
+.scroll-cue { white-space: nowrap; position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); display: none; transition: opacity .4s; }
+.scroll-cue::after { content: ""; display: block; width: 1.5px; height: 26px; margin: 8px auto 0; background: linear-gradient(var(--accent), transparent); animation: cue 1.8s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+html.live3d .scroll-cue { display: block; }
+html.roof-started .scroll-cue { opacity: 0; }
+@media (max-width: 860px) {
+  .hero, .hero.hero { padding: 0; }
+  .hero-pin { align-items: start; align-content: start; padding: calc(var(--bar-h) + 18px) var(--gutter) 40px; }
+  .hero-pin::after { background: linear-gradient(180deg, rgba(13,17,20,.92) 0%, rgba(13,17,20,.82) 38%, rgba(13,17,20,0) 58%), linear-gradient(0deg, rgba(13,17,20,.6) 0%, rgba(13,17,20,0) 18%); }
+  .hero-poster img { object-position: 50% 100%; }
+  .hero h1 { font-size: clamp(2.1rem, 1rem + 6.4vw, 3.2rem); }
+  .build { left: var(--gutter); right: var(--gutter); top: calc(var(--bar-h) + 18px); bottom: auto; max-width: none; text-align: left; opacity: 0; transition: opacity .5s; }
+  html.roof-started .build { opacity: 1; }
+  .build-line { font-size: clamp(1.5rem, 1rem + 3.4vw, 2.1rem); }
+  .scroll-cue { bottom: calc(70px + env(safe-area-inset-bottom)); }
+  html.roof-started .hero-copy { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+}
+html.live3d .hero-poster { display: none; }
+html.live3d .hero-pin { background: var(--canvas) url(../img/house/poster-start.webp) 50% 50% / cover no-repeat; }
+@media (max-aspect-ratio: 1/1) { html.live3d .hero-pin { background-image: url(../img/house/poster-start-m.webp); background-position: 50% 100%; } }

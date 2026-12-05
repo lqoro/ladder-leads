@@ -57,11 +57,10 @@ if (live3d) root.classList.add('live3d');
 
 async function bootHouse() {
   const { createHouse } = await import('./house.js');
-  const n = d.querySelector('.bm-n'), t = d.querySelector('.bm-t');
   const house = await createHouse(d.getElementById('house'), {
     base: '.', phone: innerWidth <= NARROW || matchMedia('(pointer: coarse)').matches,
     getP: () => state.heroP,
-    onRow: (row, total) => { n.textContent = row; t.textContent = total; root.classList.toggle('roof-started', row > 0); root.classList.toggle('roof-done', row === total); },
+    onRow: (row, total) => { root.classList.toggle('roof-started', row > 0); root.classList.toggle('roof-done', row === total); },
   });
   window.__house = house;
   requestAnimationFrame(() => root.classList.add('house-ready'));

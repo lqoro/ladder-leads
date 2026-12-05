@@ -1,8 +1,7 @@
 // Boot: scroll progress for pinned sections, then the 3D stage if the device can run it.
 // Without WebGL, or with reduced motion, every view keeps its pre-rendered still.
 import { createStage } from './stage.js';
-import { ladderRig, heroView, rungsView } from './ladder.js';
-import { EXHIBITS, exhibitView } from './trades.js';
+import { ladderRig, rungsView } from './ladder.js';
 
 const NARROW = 860;
 const d = document;
@@ -23,7 +22,7 @@ function sizeRail() {
 }
 
 function onScroll() {
-  state.heroP = clamp01(-hero.getBoundingClientRect().top / innerHeight);
+  state.heroP = progress(hero);
   state.rungsP = progress(rungs);
   state.tradesP = progress(trades);
   hero.style.setProperty('--hp', state.heroP.toFixed(4));
@@ -44,19 +43,27 @@ const markReady = (el) => el.classList.add('ready');
 async function boot3d() {
   const stage = createStage(d.getElementById('stage'));
   const get = () => state;
-  const ladderEl = { hero: d.querySelector('[data-view="hero"]'), rungs: d.querySelector('[data-view="rungs"]') };
+  const ladderEl = { rungs: d.querySelector('[data-view="rungs"]') };
   const ladder = await stage.load('../models/ladder.glb.js');
   const rig = ladderRig(ladder);
-  heroView(stage, rig, ladderEl.hero, get);
   rungsView(stage, rig, ladderEl.rungs, get);
   stage.start();
-  requestAnimationFrame(() => { markReady(ladderEl.hero); markReady(ladderEl.rungs); d.documentElement.classList.add('gl'); });
-  for (const [name, cfg] of Object.entries(EXHIBITS)) {
-    const el = d.querySelector(`[data-view="${name}"]`);
-    stage.load(cfg.file)
-      .then((m) => { exhibitView(stage, m, el, cfg, get); requestAnimationFrame(() => markReady(el)); })
-      .catch((err) => console.error(err));
-  }
+  requestAnimationFrame(() => { markReady(ladderEl.rungs); d.documentElement.classList.add('gl'); });
+}
+
+const root = d.documentElement;
+const live3d = !reduce && hasWebGL();
+if (live3d) root.classList.add('live3d');
+
+async function bootHouse() {
+  const { createHouse } = await import('./house.js');
+  const house = await createHouse(d.getElementById('house'), {
+    base: '.', phone: innerWidth <= NARROW || matchMedia('(pointer: coarse)').matches,
+    getP: () => state.heroP,
+    onRow: (row, total) => { root.classList.toggle('roof-started', row > 0); root.classList.toggle('roof-done', row === total); },
+  });
+  window.__house = house;
+  requestAnimationFrame(() => root.classList.add('house-ready'));
 }
 
 function main() {
@@ -71,7 +78,8 @@ function main() {
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('pointermove', (e) => { state.pointerX = (e.clientX / innerWidth) * 2 - 1; }, { passive: true });
   onScroll();
-  if (reduce || !hasWebGL()) return;
+  if (!live3d) return;
+  bootHouse().catch((err) => { console.error('3D house failed; poster stays up.', err); root.classList.remove('live3d'); onScroll(); });
   boot3d().catch((err) => console.error('3D stage failed; stills stay up.', err));
 }
 
