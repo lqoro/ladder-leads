@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Behind the Mask: Ahab's Quarter-Deck Speech</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-snap-type:y proximity}
+body{background:#03080d;color:#e8f1f5;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+section{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:6vh 5vw 9vh;scroll-snap-align:start}
+.card{max-width:min(46rem,92vw);background:linear-gradient(180deg,rgba(3,10,16,.55),rgba(3,10,16,.82));border-left:4px solid #7fc4d6;padding:clamp(16px,3vw,32px);border-radius:6px;backdrop-filter:blur(4px)}
+.n{font:600 clamp(13px,1.6vw,16px)/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7fc4d6;margin-bottom:.8em}
+h1{font-size:clamp(34px,6.4vw,72px);line-height:1.05;margin-bottom:.5em}
+h2{font-size:clamp(30px,5vw,56px);line-height:1.08;margin-bottom:.45em}
+p{font-size:clamp(19px,2.5vw,29px);line-height:1.45;margin-top:.55em}
+q{color:#ffd77a;font-style:italic;quotes:"\201C" "\201D"}
+b{color:#fff}
+.hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font:14px system-ui,sans-serif;letter-spacing:.2em;color:#9fc8d4;opacity:.85;transition:opacity .4s;text-transform:uppercase}
+#bar{position:fixed;top:0;left:0;height:3px;background:#7fc4d6;z-index:3;width:0}
+.gold{border-left-color:#ffd77a}.red{border-left-color:#d84a3a}
+</style></head><body>
+<canvas id="c"></canvas><div id="bar"></div><div class="hint" id="hint">Scroll</div>
+<section><div class="card"><div class="n">Moby-Dick · 1851</div>
+<h1>Behind the Mask: Ahab's Quarter-Deck Speech</h1>
+<p><i>Moby-Dick</i> follows a whaling ship, the <b>Pequod</b>. Captain <b>Ahab</b> lost his leg to a giant white whale. Now he wants revenge and drags the whole crew across the ocean to hunt it. In the end, <b>the whale wins</b>.</p></div></section>
+<section><div class="card"><div class="n">1 · The mask</div><h2>Someone to blame</h2>
+<p>Ahab says everything we see is a <q>pasteboard mask</q>. Behind it is <q>some unknown but still reasoning thing</q>.</p>
+<p>A thing that can think is a thing he can blame. That gives him a reason for revenge.</p></div></section>
+<section><div class="card"><div class="n">2 · The wall</div><h2>The prisoner</h2>
+<p><q>The white whale is that wall, shoved near to me.</q></p>
+<p>"Shoved" makes Ahab sound like a prisoner who got pushed into this. He never says who shoved. With the mask he attacks. With the wall he is stuck.</p></div></section>
+<section><div class="card"><div class="n">3 · Formalism</div><h2>The images empty out</h2>
+<p>Look closely at the words and Ahab's images fall apart. A mask has a face behind it. A wall could hide anything, or nothing.</p>
+<p><q>Sometimes I think there's naught beyond.</q> Then: <q>'tis enough.</q></p></div></section>
+<section><div class="card gold"><div class="n">4 · The mirror</div><h2>The mask becomes a mirror</h2>
+<p>Looking at a gold coin, Ahab says <q>all are Ahab.</q></p>
+<p>He only sees himself.</p></div></section>
+<section><div class="card red"><div class="n">5 · Close</div><h2>Only his hate</h2>
+<p>Something could be behind the mask, or nothing. He hunts the whale anyway.</p>
+<p>His hunt never needed anything behind the mask. <b>It only needed his hate.</b></p></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const cv=document.getElementById('c');let R;
+try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}catch(e){cv.style.background='linear-gradient(#06131c,#02060a)';R=null}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new T.Scene();S.background=new T.Color(0x04111a);S.fog=new T.FogExp2(0x04111a,.022);
+const cam=new T.PerspectiveCamera(55,1,.1,200);
+S.add(new T.HemisphereLight(0x9ec9da,0x04111a,1.1));
+const moon=new T.DirectionalLight(0xdfeeff,2.2);moon.position.set(-6,10,6);S.add(moon);
+const glow=new T.PointLight(0xd84a3a,0,40);glow.position.set(0,2,4);S.add(glow);
+// ocean
+const og=new T.PlaneGeometry(120,120,110,110);og.rotateX(-Math.PI/2);
+const op=og.attributes.position,base=Float32Array.from(op.array);
+const ocean=new T.Mesh(og,new T.MeshStandardMaterial({color:0x0b3a52,roughness:.35,metalness:.2,flatShading:true}));S.add(ocean);
+// whale
+const wh=new T.Group();const wm=new T.MeshStandardMaterial({color:0xf2f6f7,roughness:.5,transparent:true});
+const body=new T.Mesh(new T.SphereGeometry(1,32,24),wm);body.scale.set(4.2,1.7,1.7);wh.add(body);
+const head=new T.Mesh(new T.SphereGeometry(1,24,18),wm);head.scale.set(1.9,1.55,1.5);head.position.set(3.1,.1,0);wh.add(head);
+const tail=new T.Mesh(new T.ConeGeometry(.9,3,16),wm);tail.rotation.z=Math.PI/2;tail.position.set(-5.1,0,0);wh.add(tail);
+for(const z of[-1,1]){const f=new T.Mesh(new T.ConeGeometry(.5,2,3),wm);f.position.set(-6.2,.3,z*1.1);f.rotation.set(0,0,Math.PI/2);f.scale.z=.4;wh.add(f)}
+const eye=new T.Mesh(new T.SphereGeometry(.14,12,8),new T.MeshBasicMaterial({color:0x111}));eye.position.set(3.6,.35,1.3);wh.add(eye);
+wh.position.set(0,-.2,-16);wh.rotation.y=-.5;S.add(wh);
+// mask
+const mk=new T.Group();const mm=new T.MeshStandardMaterial({color:0xe9dcc0,roughness:.9,metalness:0,transparent:true,side:T.DoubleSide});
+const face=new T.Mesh(new T.SphereGeometry(1.6,32,24,0,Math.PI*2,0,Math.PI*.5),mm);face.rotation.x=Math.PI/2;face.scale.set(1,1.25,.45);mk.add(face);
+const em=new T.MeshBasicMaterial({color:0x05080b,transparent:true});
+for(const x of[-.55,.55]){const e=new T.Mesh(new T.BoxGeometry(.4,.16,.1),em);e.position.set(x,.35,.78);mk.add(e)}
+const mo=new T.Mesh(new T.BoxGeometry(.9,.1,.1),em);mo.position.set(0,-.55,.62);mk.add(mo);
+mk.position.set(0,1.6,-3);S.add(mk);
+// wall
+const wl=new T.Mesh(new T.BoxGeometry(16,9,.8),new T.MeshStandardMaterial({color:0x2b3238,roughness:.95,transparent:true}));wl.position.set(0,3,-40);S.add(wl);
+// coin
+const coin=new T.Mesh(new T.CylinderGeometry(.9,.9,.12,48),new T.MeshStandardMaterial({color:0xffc94a,metalness:.9,roughness:.25,transparent:true}));coin.rotation.x=Math.PI/2;coin.position.set(0,1.6,-3);S.add(coin);
+// dust (images emptying out)
+const dn=500,dg=new T.BufferGeometry(),dp=new Float32Array(dn*3);for(let i=0;i<dn*3;i++)dp[i]=(Math.random()-.5)*(i%3==1?14:30);
+dg.setAttribute('position',new T.BufferAttribute(dp,3));const dust=new T.Points(dg,new T.PointsMaterial({color:0xcfe6ee,size:.07,transparent:true,opacity:0}));dust.position.z=-8;S.add(dust);
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const win=(s,a,b,c,d)=>sm(a,b,s)*(1-sm(c,d,s));
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let sp=0;const bar=document.getElementById('bar'),hint=document.getElementById('hint');
+function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;sp=m>0?scrollY/innerHeight:0;bar.style.width=(m>0?scrollY/m*100:0)+'%';hint.style.opacity=scrollY>40?0:.85}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+let cs=0;const clock=new T.Clock();
+function frame(){const t=clock.getElapsedTime();cs+=(sp-cs)*.07;const s=cs;
+for(let i=0;i<op.count;i++){const x=base[i*3],z=base[i*3+2];op.setY(i,Math.sin(x*.35+t*.9)*.35+Math.cos(z*.3+t*.7)*.3+Math.sin((x+z)*.7+t*1.3)*.1)}
+op.needsUpdate=true;og.computeVertexNormals();
+// camera drifts per scene
+cam.position.set(Math.sin(s*.7)*2.5,2.6-s*.1+Math.sin(t*.5)*.1,6-s*.3);cam.lookAt(0,1,-8);
+// whale: surfaces, drifts, fades in formalism
+const wv=1-.82*win(s,2.4,3.1,3.9,4.4)-.55*sm(4.3,4.9,s);
+wm.opacity=wv;wh.position.x=Math.sin(t*.25)*1.5-s*.3;wh.position.y=-.5+Math.sin(t*.8)*.25+sm(0,.8,s)*.8;wh.position.z=-16+sm(0,1,s)*6-sm(4,5,s)*6;wh.rotation.y=-.5+s*.12;
+wh.rotation.z=Math.sin(t*.6)*.04;
+// mask
+const mv=win(s,.55,1.15,1.9,2.2)+win(s,2.5,2.9,3.3,3.9)*.8+sm(3.6,4.1,s)*(1-sm(4.7,5.1,s));
+mm.opacity=Math.min(1,mv);em.opacity=mm.opacity;mk.visible=mm.opacity>.01;
+const mir=sm(3.7,4.3,s);mm.color.setHex(mir>.5?0xdfe9ee:0xe9dcc0);mm.metalness=mir;mm.roughness=.9-.8*mir;
+mk.position.set(Math.sin(t*.5)*.2,1.7+Math.sin(t*.9)*.08,-3.2);mk.rotation.y=Math.sin(t*.4)*.2;
+// wall shoved near
+const wlv=win(s,1.6,2.0,2.9,3.3);wl.material.opacity=wlv;wl.visible=wlv>.01;wl.position.z=-30+sm(1.6,2.5,s)*24;
+// dust
+dust.material.opacity=win(s,2.6,3.2,3.9,4.4)*.9;dust.rotation.y=t*.05;
+// coin
+const cv_=win(s,3.4,3.8,4.7,5.1);coin.material.opacity=cv_;coin.visible=cv_>.01;coin.rotation.z=t*1.2;coin.position.set(1.6,1.7+Math.sin(t)*.1,-2.5);
+// hate glow
+glow.intensity=sm(4.7,5.6,s)*60*(.8+.2*Math.sin(t*2));
+S.fog.color.setRGB(.016+.1*sm(4.7,5.6,s),.067,.1);S.background.copy(S.fog.color);
+R.render(S,cam);requestAnimationFrame(frame)}
+frame();
+}
+</script></body></html>
