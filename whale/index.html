@@ -1,98 +1,94 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Whale</title>
-<style>body{cursor:none}
-*{box-sizing:border-box;margin:0}
-html{scroll-snap-type:y proximity}
-body{background:#03080d;color:#e8f1f5;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
-.card{max-width:min(46rem,92vw);background:linear-gradient(180deg,rgba(3,10,16,.55),rgba(3,10,16,.82));border-left:4px solid #7fc4d6;padding:clamp(16px,3vw,32px);border-radius:6px;backdrop-filter:blur(4px)}
-.n{font:600 clamp(13px,1.6vw,16px)/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7fc4d6;margin-bottom:.8em}
-h1{font-size:clamp(34px,6.4vw,72px);line-height:1.05;margin-bottom:.5em}
-h2{font-size:clamp(30px,5vw,56px);line-height:1.08;margin-bottom:.45em}
-p{font-size:clamp(19px,2.5vw,29px);line-height:1.45;margin-top:.55em}
-q{color:#ffd77a;font-style:italic;quotes:"\201C" "\201D"}
-b{color:#fff}
-.hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font:14px system-ui,sans-serif;letter-spacing:.2em;color:#9fc8d4;opacity:.85;transition:opacity .4s;text-transform:uppercase}
-#bar{position:fixed;top:0;left:0;height:3px;background:#7fc4d6;z-index:3;width:0}
-.gold{border-left-color:#ffd77a}.red{border-left-color:#d84a3a}
-</style></head><body>
-<canvas id="c"></canvas>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<title>The Quarter-Deck</title>
+<style>*{margin:0}html,body{background:#02060c}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#sp{height:700vh}</style>
+</head><body><canvas id="c"></canvas><div id="sp"></div>
 <script type="module">
-import * as T from 'three';
-const cv=document.getElementById('c');let R;
-try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}catch(e){cv.style.background='linear-gradient(#06131c,#02060a)';R=null}
-if(R){
-R.setPixelRatio(Math.min(devicePixelRatio,2));
-const S=new T.Scene();S.background=new T.Color(0x04111a);S.fog=new T.FogExp2(0x04111a,.022);
+const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+const r=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene();sc.background=new T.Color(0x02060c);sc.fog=new T.FogExp2(0x03101a,.032);
 const cam=new T.PerspectiveCamera(55,1,.1,200);
-S.add(new T.HemisphereLight(0x9ec9da,0x04111a,1.1));
-const moon=new T.DirectionalLight(0xdfeeff,2.2);moon.position.set(-6,10,6);S.add(moon);
-const glow=new T.PointLight(0xd84a3a,0,40);glow.position.set(0,2,4);S.add(glow);
+sc.add(new T.HemisphereLight(0x5f8fb0,0x03101a,.7));
+const moon=new T.DirectionalLight(0xcfe3ff,1.8);moon.position.set(-6,10,6);sc.add(moon);
+const warm=new T.PointLight(0xffc060,0,30);warm.position.set(0,2.5,3);sc.add(warm);
+// moon disc + stars
+const mn=new T.Mesh(new T.CircleGeometry(2.2,48),new T.MeshBasicMaterial({color:0xe8f0ff,fog:false}));mn.position.set(-14,14,-60);sc.add(mn);
+const sv=[];for(let i=0;i<500;i++){const a=Math.random()*6.28,h=Math.random()*40+3;sv.push(Math.cos(a)*90,h,-Math.abs(Math.sin(a))*90-10)}
+const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(sv,3));
+sc.add(new T.Points(sg,new T.PointsMaterial({color:0xffffff,size:.25,sizeAttenuation:true,fog:false})));
 // ocean
-const og=new T.PlaneGeometry(120,120,110,110);og.rotateX(-Math.PI/2);
+const og=new T.PlaneGeometry(140,140,110,110);og.rotateX(-Math.PI/2);
+const om=new T.MeshStandardMaterial({color:0x08283e,roughness:.35,metalness:.25,flatShading:true});
+const ocean=new T.Mesh(og,om);ocean.position.y=-1.2;sc.add(ocean);
 const op=og.attributes.position,base=Float32Array.from(op.array);
-const ocean=new T.Mesh(og,new T.MeshStandardMaterial({color:0x0b3a52,roughness:.35,metalness:.2,flatShading:true}));S.add(ocean);
 // whale
-const wh=new T.Group();const wm=new T.MeshStandardMaterial({color:0xf2f6f7,roughness:.5,transparent:true});
-const body=new T.Mesh(new T.SphereGeometry(1,32,24),wm);body.scale.set(4.2,1.7,1.7);wh.add(body);
-const head=new T.Mesh(new T.SphereGeometry(1,24,18),wm);head.scale.set(1.9,1.55,1.5);head.position.set(3.1,.1,0);wh.add(head);
-const tail=new T.Mesh(new T.ConeGeometry(.9,3,16),wm);tail.rotation.z=Math.PI/2;tail.position.set(-5.1,0,0);wh.add(tail);
-for(const z of[-1,1]){const f=new T.Mesh(new T.ConeGeometry(.5,2,3),wm);f.position.set(-6.2,.3,z*1.1);f.rotation.set(0,0,Math.PI/2);f.scale.z=.4;wh.add(f)}
-const eye=new T.Mesh(new T.SphereGeometry(.14,12,8),new T.MeshBasicMaterial({color:0x111}));eye.position.set(3.6,.35,1.3);wh.add(eye);
-wh.position.set(0,-.2,-16);wh.rotation.y=-.5;S.add(wh);
-// mask
-const mk=new T.Group();const mm=new T.MeshStandardMaterial({color:0xe9dcc0,roughness:.9,metalness:0,transparent:true,side:T.DoubleSide});
-const face=new T.Mesh(new T.SphereGeometry(1.6,32,24,0,Math.PI*2,0,Math.PI*.5),mm);face.rotation.x=Math.PI/2;face.scale.set(1,1.25,.45);mk.add(face);
-const em=new T.MeshBasicMaterial({color:0x05080b,transparent:true});
-for(const x of[-.55,.55]){const e=new T.Mesh(new T.BoxGeometry(.4,.16,.1),em);e.position.set(x,.35,.78);mk.add(e)}
-const mo=new T.Mesh(new T.BoxGeometry(.9,.1,.1),em);mo.position.set(0,-.55,.62);mk.add(mo);
-mk.position.set(0,1.6,-3);S.add(mk);
-// wall
-const wl=new T.Mesh(new T.BoxGeometry(16,9,.8),new T.MeshStandardMaterial({color:0x2b3238,roughness:.95,transparent:true}));wl.position.set(0,3,-40);S.add(wl);
-// coin
-const coin=new T.Mesh(new T.CylinderGeometry(.9,.9,.12,48),new T.MeshStandardMaterial({color:0xffc94a,metalness:.9,roughness:.25,transparent:true}));coin.rotation.x=Math.PI/2;coin.position.set(0,1.6,-3);S.add(coin);
-const bt=new T.TextureLoader().load('mask-chatgpt.jpg');bt.colorSpace=T.SRGBColorSpace;
-const bd=new T.Mesh(new T.PlaneGeometry(64,36),new T.MeshBasicMaterial({map:bt,transparent:true,opacity:0,fog:false,depthWrite:false}));bd.position.set(0,8,-34);S.add(bd);
-// dust (images emptying out)
-const dn=500,dg=new T.BufferGeometry(),dp=new Float32Array(dn*3);for(let i=0;i<dn*3;i++)dp[i]=(Math.random()-.5)*(i%3==1?14:30);
-dg.setAttribute('position',new T.BufferAttribute(dp,3));const dust=new T.Points(dg,new T.PointsMaterial({color:0xcfe6ee,size:.07,transparent:true,opacity:0}));dust.position.z=-8;S.add(dust);
-const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-const win=(s,a,b,c,d)=>sm(a,b,s)*(1-sm(c,d,s));
-function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-addEventListener('resize',size);size();
-let sp=0;const SC=15;
-
-let cs=0;const clock=new T.Clock();
-function frame(){const t=clock.getElapsedTime();sp=.6+((t/SC)%5.2);cs+=(sp-cs)*(sp<cs-1?.12:.07);const s=cs;
-for(let i=0;i<op.count;i++){const x=base[i*3],z=base[i*3+2];op.setY(i,Math.sin(x*.35+t*.9)*.35+Math.cos(z*.3+t*.7)*.3+Math.sin((x+z)*.7+t*1.3)*.1)}
-op.needsUpdate=true;og.computeVertexNormals();
-// camera drifts per scene
-cam.position.set(Math.sin(s*.7)*2.5,2.6-s*.1+Math.sin(t*.5)*.1,6-s*.3);cam.lookAt(0,1,-8);
-// whale: surfaces, drifts, fades in formalism
-const wv=1-.82*win(s,2.4,3.1,3.9,4.4)-.55*sm(4.3,4.9,s);
-wm.opacity=wv;wh.position.x=Math.sin(t*.25)*1.5-s*.3;wh.position.y=-.5+Math.sin(t*.8)*.25+sm(0,.8,s)*.8;wh.position.z=-16+sm(0,1,s)*6-sm(4,5,s)*6;wh.rotation.y=-.5+s*.12;
-const br=win(s,4.9,5.4,5.5,5.9);wh.position.y+=br*6.5;wh.position.z+=br*8;wh.rotation.z=Math.sin(t*.6)*.04+br*.6;
-// mask
-const mv=win(s,.55,1.15,1.9,2.2)+win(s,2.5,2.9,3.3,3.9)*.8+sm(3.6,4.1,s)*(1-sm(4.7,5.1,s));
-mm.opacity=Math.min(1,mv);em.opacity=mm.opacity;mk.visible=mm.opacity>.01;
-const mir=sm(3.7,4.3,s);mm.color.setHex(mir>.5?0xdfe9ee:0xe9dcc0);mm.metalness=mir;mm.roughness=.9-.8*mir;
-mk.position.set(Math.sin(t*.5)*.2,1.7+Math.sin(t*.9)*.08,-3.2);mk.rotation.y=Math.sin(t*.4)*.2;
-// wall shoved near
-const wlv=win(s,1.6,2.0,2.9,3.3);wl.material.opacity=wlv;wl.visible=wlv>.01;wl.position.z=-30+sm(1.6,2.5,s)*24;
-// backdrop: mask cracks then mirror
-bd.material.opacity=(win(s,.5,1.0,1.8,2.2)*.85+win(s,3.6,4.0,4.7,5.0)*.6);bd.visible=bd.material.opacity>.01;
+const wm=new T.MeshStandardMaterial({color:0xf2f4f6,roughness:.5,transparent:true,emissive:0x1a2430});
+const whale=new T.Group(),inner=new T.Group();whale.add(inner);
+const body=new T.Mesh(new T.SphereGeometry(1,32,24),wm);body.scale.set(3.2,1.3,1.4);inner.add(body);
+const head=new T.Mesh(new T.SphereGeometry(1,32,24),wm);head.scale.set(1.6,1.25,1.3);head.position.x=2.3;inner.add(head);
+const tail=new T.Mesh(new T.ConeGeometry(.9,3,24),wm);tail.rotation.z=Math.PI/2;tail.position.x=-4;tail.scale.set(1,1,.45);inner.add(tail);
+const fl=new T.Mesh(new T.ConeGeometry(.5,1.6,12),wm);fl.position.set(-5.2,0,0);fl.scale.set(1,1,3.2);fl.rotation.z=Math.PI/2;inner.add(fl);
+for(const s of[1,-1]){const f=new T.Mesh(new T.SphereGeometry(1,16,12),wm);f.scale.set(1.2,.15,.5);f.position.set(1.2,-.7,s*1.3);f.rotation.x=s*.5;inner.add(f)}
+const eye=new T.Mesh(new T.SphereGeometry(.09,12,8),new T.MeshBasicMaterial({color:0}));eye.position.set(2.9,.35,1.05);inner.add(eye);
+sc.add(whale);
+// mask halves (crack)
+const pm=new T.MeshStandardMaterial({color:0xcfc3a5,roughness:.9,transparent:true,side:T.DoubleSide});
+function half(s){const sh=new T.Shape();const j=[[0,2.6],[.3,1.5],[-.2,.6],[.35,-.4],[-.15,-1.4],[0,-2.6]];
+ sh.moveTo(s*2,2.6);sh.lineTo(0,2.6);for(let i=1;i<j.length;i++)sh.lineTo(j[i][0],j[i][1]);sh.lineTo(s*2,-2.6);sh.lineTo(s*2,2.6);
+ const m=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:false}),pm);return m}
+const mL=half(-1),mR=half(1);const mask=new T.Group();mask.add(mL,mR);sc.add(mask);
+// wall of bricks (one block + lines)
+const wallM=new T.MeshStandardMaterial({color:0x2a343e,roughness:.95,transparent:true});
+const wall=new T.Mesh(new T.BoxGeometry(22,9,2),wallM);sc.add(wall);
 // dust
-dust.material.opacity=win(s,2.6,3.2,3.9,4.4)*.9;dust.rotation.y=t*.05;
-// coin
-const cv_=win(s,3.4,3.8,4.7,5.1);coin.material.opacity=cv_;coin.visible=cv_>.01;coin.rotation.z=t*1.2;coin.position.set(1.6,1.7+Math.sin(t)*.1,-2.5);
-// hate glow
-glow.intensity=sm(4.7,5.6,s)*60*(.8+.2*Math.sin(t*2));
-S.fog.color.setRGB(.016+.1*sm(4.7,5.6,s),.067,.1);S.background.copy(S.fog.color);
-R.render(S,cam);requestAnimationFrame(frame)}
-frame();
-}
+const N=900,dv=new Float32Array(N*3);for(let i=0;i<N;i++){dv[i*3]=(Math.random()-.5)*24;dv[i*3+1]=Math.random()*9-1;dv[i*3+2]=Math.random()*-14+4}
+const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(dv,3));
+const dm=new T.PointsMaterial({color:0xb8c4d0,size:.07,transparent:true,opacity:0});const dust=new T.Points(dg,dm);sc.add(dust);
+// doubloon + mirror
+const coinM=new T.MeshStandardMaterial({color:0xe3b341,metalness:1,roughness:.2,transparent:true});
+const coin=new T.Mesh(new T.CylinderGeometry(1.6,1.6,.2,64),coinM);coin.rotation.x=Math.PI/2;sc.add(coin);
+const mirM=new T.MeshStandardMaterial({color:0xe6eef5,metalness:1,roughness:.04,transparent:true});
+const mirror=new T.Mesh(new T.BoxGeometry(4.4,5.4,.08),mirM);sc.add(mirror);
+// splash
+const SN=300,sv2=new Float32Array(SN*3),svel=[];for(let i=0;i<SN;i++)svel.push([(Math.random()-.5)*5,Math.random()*7+2,(Math.random()-.5)*5]);
+const spg=new T.BufferGeometry();spg.setAttribute('position',new T.BufferAttribute(sv2,3));
+const spm=new T.PointsMaterial({color:0xdff0ff,size:.13,transparent:true,opacity:0});const splash=new T.Points(spg,spm);sc.add(splash);
+function sz(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',sz);sz();
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)},L=(a,b,t)=>a+(b-a)*t;
+const SCENE=15,LOOP=SCENE*5;
+let prog=0,sp=0;addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog=m>0?scrollY/m:0},{passive:true});
+function loop(ms){const t=ms*.001;sp+=(prog-sp)*.07;const tt=Math.min(sp,.9999)*LOOP,s=Math.floor(tt/SCENE),u=(tt%SCENE)/SCENE;
+ const fadeIn=sm(0,.12,u),fadeOut=1-sm(.88,1,u);const env=fadeIn*fadeOut;
+ for(let i=0;i<op.count;i++){const x=base[i*3],z=base[i*3+2];op.setY(i,Math.sin(x*.35+t*.9)*.35+Math.cos(z*.3+t*.7)*.3+Math.sin((x+z)*.15+t*.4)*.4)}
+ op.needsUpdate=true;og.computeVertexNormals();
+ cam.position.set(Math.sin(sp*6.28)*1.6+Math.sin(t*.12)*.3,2+Math.sin(t*.35)*.1+sp*.6,9-sp*3);cam.lookAt(Math.sin(sp*6.28)*.5,1.4+sp*.4,-5);
+ // defaults hidden
+ pm.opacity=0;wallM.opacity=0;dm.opacity=0;coinM.opacity=0;mirM.opacity=0;spm.opacity=0;warm.intensity=0;
+ mask.visible=wall.visible=coin.visible=mirror.visible=false;
+ whale.position.set(L(-6,4,sp),-.2+Math.sin(t*.8)*.2,-11);whale.rotation.set(0,-.35+Math.sin(t*.3)*.08,0);inner.rotation.set(0,0,0);wm.opacity=.9;
+ if(s===0){ // mask cracks
+  mask.visible=true;pm.opacity=env;mask.position.set(0,2.2,2);
+  const c=sm(.35,.9,u);mL.position.x=-c*3.2;mR.position.x=c*3.2;mL.rotation.y=-c*.9;mR.rotation.y=c*.9;mL.rotation.z=-c*.25;mR.rotation.z=c*.25;
+  mask.rotation.y=Math.sin(t*.5)*.1;warm.intensity=c*1.5;
+ }else if(s===1){ // wall
+  wall.visible=true;wallM.opacity=env;wall.position.set(0,3.3,L(-4,1,sm(0,.5,u)));whale.position.z=-11;
+ }else if(s===2){ // dust / naught
+  dust.visible=true;dm.opacity=env*.9;const a=dv;for(let i=0;i<N;i++){a[i*3+1]+=.004*(1+i%3);if(a[i*3+1]>8)a[i*3+1]=-1;a[i*3]+=Math.sin(t+i)*.002}dg.attributes.position.needsUpdate=true;
+  wm.opacity=.9*(1-sm(.1,.8,u));wall.visible=true;wallM.opacity=env*(1-sm(.05,.6,u))*.9;wall.position.set(0,3.3,1);
+ }else if(s===3){ // doubloon -> mirror
+  coin.visible=true;mirror.visible=true;warm.intensity=2*env;
+  coinM.opacity=env*(1-sm(.5,.8,u));coin.position.set(0,2.6,2);coin.rotation.y=t*1.1;coin.scale.setScalar(1+sm(.4,.8,u)*.8);
+  mirM.opacity=env*sm(.45,.8,u);mirror.position.set(0,2.6,1.6);mirror.rotation.y=Math.sin(t*.6)*.15;wm.opacity=0;
+ }else{ // breach at night
+  const b=sm(.15,.85,u),h=Math.sin(Math.PI*b);whale.position.set(L(-3,3,b),-2.4+h*5.8,-7);inner.rotation.z=L(-.9,.9,b);whale.rotation.y=-.25;
+  wm.opacity=1;warm.intensity=0;
+  const p0=sm(.45,.55,u)*(1-sm(.55,.9,u));spm.opacity=p0;const st=cl((u-.45)*6,0,4);
+  for(let i=0;i<SN;i++){const v=svel[i];sv2[i*3]=whale.position.x+v[0]*st*.6;sv2[i*3+1]=-1.2+v[1]*st-4.9*st*st;sv2[i*3+2]=-7+v[2]*st*.6}spg.attributes.position.needsUpdate=true;
+ }
+ if(s!==2)dust.visible=false;
+ r.render(sc,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener('dblclick',()=>document.documentElement.requestFullscreen?.());
 </script></body></html>
