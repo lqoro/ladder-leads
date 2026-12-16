@@ -111,13 +111,13 @@ function frame(){
   const fl_=Math.max(0,Math.sin(t*2.3)*Math.sin(t*0.71+1)-0.78)*4.5;
   bolt.intensity=fl_*140*w0;
   B[0].style.opacity=(w0*0.85).toFixed(3);B[0].style.filter='brightness('+(1+fl_*1.1).toFixed(2)+')';
-  B[1].style.opacity=(w1*0.55).toFixed(3);B[2].style.opacity=(w4*0.5*cl((4.9-s)*3)).toFixed(3);B[3].style.opacity=(w5*0.55).toFixed(3);
+  B[1].style.opacity=(w1*0.55).toFixed(3);B[2].style.opacity=(w4*0.5*cl((4.9-s)*3)).toFixed(3);B[3].style.opacity=Math.min(1,w5*1.15).toFixed(3);{const bb=cl((s-5)/0.85);B[3].style.transform='translateY('+((1-bb)*9).toFixed(2)+'%) scale('+(1.1+bb*0.06).toFixed(3)+')'}
   // sea (storm amplitude falls with scroll), void fade
   const amp=0.5+1.7*cl(1-s/1.3);const a=sp.array;
   for(let i=0;i<a.length;i+=3){const x=base[i],z=base[i+2];a[i+1]=(Math.sin(x*0.3+t*0.8)*0.35+Math.cos(z*0.25+t*0.6)*0.3)*amp}
   sp.needsUpdate=true;sg.computeVertexNormals();
   const vd=cl(Math.min((s-3.05)*5,(4.25-s)*5));
-  seaM.opacity=1-vd;sea.visible=vd<0.99;starM.opacity=moonMat.opacity=(1-vd)*(1-cl(w0*1.4));moonM.visible=vd<0.99&&w0<0.7;
+  seaM.opacity=1-vd;sea.visible=vd<0.99;starM.opacity=moonMat.opacity=(1-vd)*(1-cl(w0*1.4))*(1-0.9*Math.max(w1,w4,w5));moonM.visible=vd<0.99&&w0<0.7;
   // 0 rain + shadow
   rain.visible=rainM.visible=w0>0.02;rainM.opacity=w0*0.6;
   const rp=rg.attributes.position.array;for(let i=0;i<RN;i++){rp[i*3]=rx[i]+Math.sin(t+i)*0.05+4*((t*18+ro[i])%16)/16*0;rp[i*3+1]=14-((t*18+ro[i])%16);rp[i*3+2]=rz[i]}
@@ -137,14 +137,13 @@ function frame(){
   const d2=dg.attributes.position.array;for(let i=0;i<N;i++){d2[i*3]=dp[i*3]+dv[i*3]*dis*4;d2[i*3+1]=dp[i*3+1]+dv[i*3+1]*dis*3+Math.sin(t+i)*0.02;d2[i*3+2]=dp[i*3+2]+dv[i*3+2]*dis*5}
   dg.attributes.position.needsUpdate=true;
   // 4 mast, doubloon -> mirror
-  const m4=0.05+w4*0.95;mast.visible=coinG.visible=w4>0.01&&s>3.6&&s<5.3;mast.scale.setScalar(1);mast.scale.set(m4,1,m4);
-  const u=sm3((s-4.45)/0.5);
-  coinG.scale.setScalar(m4*(1+u*1.7));coinG.position.set(0,2-0.8*u,0.05+0.4*u);coinG.rotation.y=Math.sin(t*0.9)*0.3*(1-u);
-  coinMat.color.copy(gold).lerp(white,u);coinMat.roughness=0.25-0.23*u;
+  const m4=0.05+w4*0.95;mast.visible=false;const u=sm3((s-4.45)/0.5);coinG.visible=u>0.02&&s<5.3;
+  coinG.scale.setScalar((1+u*2.4)*cl((5.3-s)*3.3));coinG.position.set(0,2-0.8*u,0.05+0.4*u);coinG.rotation.y=Math.sin(t*0.9)*0.3*(1-u);
+  coinMat.color.copy(gold).lerp(white,u);coinMat.roughness=0.25-0.23*u;coinMat.emissive.setRGB(0.12*u,0.16*u,0.22*u);
   warm.intensity=w4*30*(1-u*0.5);
-  if(coinG.visible&&w4>0.05){coinG.visible=false;cc.position.set(0,1.2,0.5);cc.update(R,S);coinG.visible=true}
+  if(coinG.visible){coinG.visible=false;cc.position.set(0,1.2,0.5);cc.update(R,S);coinG.visible=true}
   // 5 whale breach
-  whale.visible=spray.visible=s>5.0;
+  whale.visible=false;spray.visible=s>5.0;
   const b=cl((s-5)/0.85),ang=b*Math.PI*0.9+0.1;
   whale.position.set(-6+b*12,-3+Math.sin(ang)*5.5,-4);whale.rotation.z=Math.cos(ang)*0.9;whale.rotation.y=0.2;
   const q=spg.attributes.position.array;for(let i=0;i<SP;i++){const k=((t*0.7+i/SP)%1);q[i*3]=whale.position.x+spv[i*3]*k*2;q[i*3+1]=-2+spv[i*3+1]*k-9*k*k;q[i*3+2]=-4+spv[i*3+2]*k*2}
